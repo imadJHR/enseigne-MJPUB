@@ -22,13 +22,13 @@ export default function ProductsPage() {
           description="De la devanture lumineuse au logo en relief, choisissez le support qui fait parler votre identité. Nous vous aidons à adapter les matériaux et la finition à votre usage."
         />
         <div>
-          {services.map((service) => {
+          {[...services].sort((a, b) => Number(b.slug === "lettres-decoupees") - Number(a.slug === "lettres-decoupees")).map((service) => {
             const cutOut = service.slug === "lettres-decoupees";
             const actionHref = cutOut
               ? "/configurateur?style=cut-out"
               : "/demande-devis";
             const actionLabel = cutOut
-              ? "Créer vos lettres découpées"
+              ? "Créez vos lettres découpées"
               : "Demander un devis";
             return (
               <article key={service.slug} className="catalog-service-row">

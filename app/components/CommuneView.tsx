@@ -37,8 +37,8 @@ export function CommuneView({ data }: { data: Commune }) {
           description={data.intro}
         />
         <div className="hero-actions">
-          <Link href="/configurateur" className="button button-primary">
-            Configurer mon enseigne <ArrowUpRight size={18} />
+          <Link href="/configurateur?style=cut-out" className="button button-primary">
+            Créez vos lettres découpées <ArrowUpRight size={18} />
           </Link>
           <Link href="/demande-devis" className="button button-secondary">
             Envoyer mon logo pour un devis

@@ -84,8 +84,8 @@ export function CTA({
         <p>{text}</p>
       </div>
       <div className="cta-actions">
-        <Link className="button button-primary" href="/configurateur">
-          Configurer mon enseigne <ArrowUpRight size={18} aria-hidden="true" />
+        <Link className="button button-primary" href="/configurateur?style=cut-out">
+          Créez vos lettres découpées <ArrowUpRight size={18} aria-hidden="true" />
         </Link>
         <Link className="cta-help" href="/demande-devis">
           J’ai déjà mon logo : demander un devis
