@@ -15,7 +15,7 @@ import { site } from "@/lib/site";
 import ThemeToggle from "./ThemeToggle";
 import BrandLogo from "./BrandLogo";
 const links = [
-  { href: "/produits", label: "Nos enseignes" },
+  { href: "/", label: "Nos solutions" },
   { href: "/enseigne-saint-amand-les-eaux", label: "Votre atelier local" },
   { href: "/contact", label: "Contact" },
 ];
@@ -33,6 +33,7 @@ export default function Header() {
   }, [open]);
   const close = () => setOpen(false);
   const showMobileCTA = ![
+    "/",
     "/configurateur",
     "/demande-devis",
     "/checkout",
@@ -73,7 +74,7 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 aria-current={
-                  pathname.startsWith(link.href) ? "page" : undefined
+                  (link.href === "/" ? pathname === "/" : pathname.startsWith(link.href)) ? "page" : undefined
                 }
               >
                 {link.label}
@@ -96,10 +97,10 @@ export default function Header() {
               )}
             </button>
             <Link
-              href="/configurateur"
+              href="/configurateur?style=cut-out"
               className="button button-primary header-configure"
             >
-              Configurer mon enseigne
+              Créez vos lettres découpées
               <ArrowUpRight size={17} />
             </Link>
             <button
@@ -139,10 +140,10 @@ export default function Header() {
             </Link>
             <Link
               onClick={close}
-              href="/configurateur"
+              href="/configurateur?style=cut-out"
               className="button button-primary"
             >
-              Configurer mon enseigne
+              Créez vos lettres découpées
               <ArrowUpRight size={18} />
             </Link>
           </nav>
@@ -152,10 +153,10 @@ export default function Header() {
         <div className="mobile-configure">
           <Link
             className="button button-primary"
-            href="/configurateur"
+            href="/configurateur?style=cut-out"
             onClick={close}
           >
-            Configurer mon enseigne
+            Créez vos lettres découpées
             <ArrowUpRight size={18} />
           </Link>
         </div>

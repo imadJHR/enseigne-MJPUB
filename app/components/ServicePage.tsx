@@ -32,7 +32,7 @@ export default function ServicePage({ slug }: { slug: string }) {
               style={{ marginTop: 28 }}
             >
               {slug === "lettres-decoupees"
-                ? "Créer vos lettres découpées"
+                ? "Créez vos lettres découpées"
                 : "Demander un devis"}{" "}
               <ArrowUpRight size={18} />
             </Link>
@@ -66,7 +66,9 @@ export default function ServicePage({ slug }: { slug: string }) {
                 </li>
               ))}
             </ul>
-            <TextLink href="/configurateur">Imaginer votre enseigne</TextLink>
+            <TextLink href={slug === "lettres-decoupees" ? "/configurateur?style=cut-out" : "/demande-devis"}>
+              {slug === "lettres-decoupees" ? "Créez vos lettres découpées" : "Demander un devis"}
+            </TextLink>
           </aside>
         </div>
         <section className="section faq-section">

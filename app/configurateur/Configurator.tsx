@@ -28,7 +28,7 @@ export default function Configurator({
 }) {
   const router = useRouter();
   const { addToCart } = useCart();
-  const [text, setText] = useState("Votre enseigne");
+  const [text, setText] = useState("Votre texte");
   const [style, setStyle] = useState<SignStyle>(initialStyle);
   const [configurations, setConfigurations] = useState(() => ({
     "cut-out": createStyleConfiguration("cut-out"),
@@ -123,7 +123,7 @@ export default function Configurator({
   }
   function quote() {
     if (!text.trim()) {
-      setError("Indiquez le texte de votre enseigne.");
+      setError("Indiquez le texte de vos lettres.");
       return;
     }
     try {
@@ -153,10 +153,10 @@ export default function Configurator({
       <div className="config-controls">
         <fieldset className="config-section">
           <legend>
-            <span>01</span> Le type d’enseigne
+            <span>01</span> Le type de lettres
           </legend>
-          <div className="config-options">
-            {signStyles.map((item, index) => {
+          <div className="config-options" style={{ gridTemplateColumns: "minmax(0, 1fr)" }}>
+            {signStyles.filter((item) => item.id === "cut-out").map((item, index) => {
               const Icon = [Layers, Lightbulb, Box][index];
               return (
                 <label
@@ -186,7 +186,7 @@ export default function Configurator({
           </legend>
           <div className="form-grid">
             <div className="form-field form-field-full">
-              <label htmlFor="sign-text">Texte de l’enseigne</label>
+              <label htmlFor="sign-text">Votre texte</label>
               <input
                 id="sign-text"
                 className="field-input"
@@ -231,7 +231,7 @@ export default function Configurator({
                   className="font-choice-text"
                   style={{ fontFamily: font, fontWeight: selectedFont.weight }}
                 >
-                  {text.trim() || "Votre enseigne"}
+                  {text.trim() || "Votre texte"}
                 </span>
               </div>
             </div>
@@ -274,7 +274,7 @@ export default function Configurator({
           <p className="form-note">{selectedStyle.configurationDescription}</p>
           <div className="form-field">
             <label htmlFor="sign-material">
-              Options compatibles avec votre enseigne
+              Options compatibles avec vos lettres
             </label>
             <select
               className="field-input"

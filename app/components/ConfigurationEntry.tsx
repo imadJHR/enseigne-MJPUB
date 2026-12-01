@@ -101,7 +101,7 @@ export default function ConfigurationEntry() {
         className="button button-primary entry-start"
         href={selected === "cut-out" ? "/configurateur?style=cut-out" : "/demande-devis"}
       >
-        {selected === "cut-out" ? "Créer vos lettres découpées" : "Demander un devis"}
+        {selected === "cut-out" ? "Créez vos lettres découpées" : "Demander un devis"}
         <ArrowRight size={18} />
       </Link>
       <p className="entry-note">
