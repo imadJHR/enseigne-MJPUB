@@ -39,9 +39,9 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     siteName: "MJ PUB",
     type: "website",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+    images: [{ url: "/opengraph-image?v=logo-20261201", width: 1200, height: 630 }],
   },
-  twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
+  twitter: { card: "summary_large_image", images: ["/opengraph-image?v=logo-20261201"] },
   verification: { google: "mxv0pEZo-6OydhrKmsfNSx11PFbnL3VzDC6MLJQ4xs0" },
 };
 export default function RootLayout({

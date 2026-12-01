@@ -25,7 +25,6 @@ export async function generateMetadata({
       publishedTime: post.date,
       modifiedTime: post.modified,
       authors: ["MJ PUB"],
-      images: [{ url: post.image, alt: post.imageAlt }],
     },
   };
 }

@@ -44,10 +44,10 @@ export function pageMetadata(
       type: "website",
       images: [
         {
-          url: "/opengraph-image",
+          url: "/opengraph-image?v=logo-20261201",
           width: 1200,
           height: 630,
-          alt: "MJ PUB, enseignes et signalétique sur mesure",
+          alt: "Logo MJ PUB",
         },
       ],
     },
@@ -55,7 +55,7 @@ export function pageMetadata(
       card: "summary_large_image",
       title,
       description,
-      images: ["/opengraph-image"],
+      images: ["/opengraph-image?v=logo-20261201"],
     },
   };
 }
